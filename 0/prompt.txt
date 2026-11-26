@@ -1,0 +1,9 @@
+Done myself. Now we're ready to start work. First, I want a persistent way of storing what we're currently working on. Mainly for human consumption, so I can restore my personal context when I come back to the project after a while away. Initial idea: a markdown file, treated as a small scratchpad for any agent sessions currently working on the project to describe what they're working on and what's next. Your take?
+
+---
+
+Commit it. Add to CLAUDE.md, and make it very clear what both of the files are for - I agree that we need to avoid STATUS becoming a diary.
+
+---
+
+DECISIONS is too long and contains choices which you made, not me. Remember that most of the required context is already in Entire. DECISIONS just needs to store high level design choices made by me.
