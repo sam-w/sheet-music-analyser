@@ -1,0 +1,15 @@
+1. Does it make more sense to add the hooks/package.json, or to change the hooks scripts so that the work with the current setup?
+
+2. Merge
+
+3. I've made the change in CLAUDE.md. Review them please
+
+4. Fix the format-lint hook to do the same as the rest of the project. Preferably it should call pnpm lint rather than reimplement it
+
+5. Fixed. Re-review please
+
+6. Fix
+
+7. What's your recommendation?
+
+8. Ignore, I'll check
