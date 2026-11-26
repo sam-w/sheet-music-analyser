@@ -1,0 +1,33 @@
+Let's cover a bit more of the intention of this project. The engine will accept a structured format which describes a passage of music. It doesn't yet matter where the data comes from; initially I (or we) will manually convert from sheet music etc to the engine format.
+
+The job of the engine is to parse the notes and chords contained in the passage and to identify and label features. This will include but will not be limited to:
+- key
+- modes/common scales
+- chromatic notes
+- labelling chords within the key (as with jazz charts)
+- time signatures
+- cadences
+
+You may suggest new types of analysis, but never implement anything without my approval.
+
+There will be issues with subjectivity and ambiguity. The engine will err towards presenting multiple options to the user where appropriate, and allow the user to choose which option is expressed in the engine output.
+
+Unit testing is necessary to ensure correctness, but we will also rely on integration tests which assert a specific output for an entire engine call. These integration tests will be the main way I assess what we're producing.
+
+---
+
+Assess what of the above you want to add to the agent guidelines or elsewhere. Then start ideating on an input schema which can express multiple bars of a passage of music, including chords and multiple melody lines.
+
+---
+
+Let's just use MNX for now. If we later need to depart from it, we can do that. But using an existing format makes sense. Does it publish a schema that we can import?
+
+---
+
+While you're looking at that, I do want to be able to infer time and key signatures from notes. Does MNX require that these are defined in its schema?
+
+---
+
+1. Approved
+2. _x is fine
+3. still infer and flag if they disagree
