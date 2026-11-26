@@ -1,5 +1,16 @@
 # Agent Guidelines
 
+## Project
+
+A music analysis engine (`packages/engine`): it takes a JSON description of a passage of music and returns JSON labelling its features, such as key, scales, chromatic notes, chord functions and cadences. DECISIONS.md holds the user's design choices.
+
+Input is [MNX](https://w3c-cg.github.io/mnx/), validated against the official JSON Schema pinned at `packages/engine/src/mnx/mnx-schema.json`. Never edit that file or `mnx.generated.ts` by hand, and only update them when the user asks (`pnpm --filter @sheet-music-analyser/engine mnx:update`).
+
+## Analysis features
+
+- Never implement a new analysis type, or widen the scope of an existing one, without the user's approval. Suggesting them is welcome.
+- Music analysis is often ambiguous. When more than one reading is reasonable, return all of them as options rather than silently picking one.
+
 ## STATUS.md and DECISIONS.md
 
 Both files exist so a human returning after time away can restore their context quickly. Read both before starting a task.
@@ -46,6 +57,17 @@ When working on a defect, always create a TODO list with these items before star
 Do not skip straight to fixing — the failing test is the proof that you understood the problem correctly, and re-running after the fix is the proof that it is resolved.
 
 ## Testing
+
+### Integration tests
+
+Integration tests assert the full output of an engine call for a given input. They are the user's main way of assessing the engine, so:
+
+- Every analysis feature needs at least one integration test.
+- Never change an integration test's expected output without the user's approval. If a change alters expected output, show the user the difference and ask.
+
+### Unit tests
+
+Unit tests cover the correctness of individual parts.
 
 Never write an expected value as an inline calculation expression (e.g. `100 * 10`). Precompute the literal and put the calculation in a comment.
 

@@ -5,9 +5,16 @@
     "correctness": "error",
     "suspicious": "warn"
   },
-  "rules": {},
+  "rules": {
+    "no-underscore-dangle": [
+      "warn",
+      {
+        "allow": ["_x", "_c"]
+      }
+    ]
+  },
   "env": {
     "builtin": true
   },
-  "ignorePatterns": ["**/dist/**"]
+  "ignorePatterns": ["**/dist/**", "packages/engine/src/mnx/mnx-schema.json", "**/*.generated.ts"]
 }
