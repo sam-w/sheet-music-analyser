@@ -1,0 +1,24 @@
+{
+  "name": "@sheet-music-analyser/engine",
+  "version": "0.0.0",
+  "private": true,
+  "bin": {
+    "sma-engine": "./dist/cli.js"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "dev": "node src/cli.ts",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
