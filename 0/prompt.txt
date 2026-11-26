@@ -1,0 +1,3 @@
+This is a fresh project with no previous work. This repo may grow to encompass multiple workspaces, but for now we're just going to focus on one component: an engine which takes json in and spits json out to the cli. It will only run locally for now. 
+
+Start by setting it up as a modern typescript project using pnpm, tsgo, oxfmt and oxlint. Suggest other pieces of modern tooling where necessary and I'll approve or reject.
