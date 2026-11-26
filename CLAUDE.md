@@ -1,5 +1,23 @@
 # Agent Guidelines
 
+## STATUS.md and DECISIONS.md
+
+Both files exist so a human returning after time away can restore their context quickly. Read both before starting a task.
+
+**STATUS.md is a snapshot of now, not a log.** It answers only "what is being worked on, and what's next?"
+
+- Update it when you start a task (add your line to In progress), when the plan changes, and when you finish (remove your In progress line, add one line to Recently done).
+- Edit in place. Replace or delete stale lines; never append history. Keep Next and Recently done to 5 items each, and the whole file under ~40 lines.
+- Never put rationale, investigation notes, step-by-step progress or explanations in it. Rationale goes in DECISIONS.md; detail goes in code, commits or PRs.
+- Other sessions may be working at the same time. Only edit your own In progress line.
+
+**DECISIONS.md records high-level design choices made by the user**, such as scope, architecture, data formats and workflow.
+
+- Only add an entry when the user makes a high-level design choice. Never record choices you made yourself, implementation detail or tooling configuration. Entire already holds that context.
+- One line per entry: the date and the choice, plus the user's reason if they gave one.
+- If you're unsure whether something qualifies, ask the user.
+- Never edit or delete old entries. If a decision is reversed, add a new entry and mark the old one `(superseded YYYY-MM-DD)`.
+
 ## Comments
 
 Never reference the state of code before a change (e.g. "previously this was X", "this fixes issue Y"). If historical context is genuinely necessary to understand a constraint, add a `// TODO: link to PR for context` comment and remind the human to fill it in.
@@ -8,9 +26,10 @@ Most comments go stale. Review what you've written to ensure a good balance betw
 
 ## Implementation tasks
 
-For any implementation task, always create a TODO list. Always include this as the final step:
+For any implementation task, always create a TODO list. Always include these as the final steps:
 
 1. Review comments as per Claude guidelines
+2. Update STATUS.md, and DECISIONS.md if the user made a design decision
 
 ## Fixing defects
 
@@ -22,6 +41,7 @@ When working on a defect, always create a TODO list with these items before star
 4. Fix the issue
 5. Run the test — confirm it passes
 6. Review comments as per Claude guidelines
+7. Update STATUS.md, and DECISIONS.md if the user made a design decision
 
 Do not skip straight to fixing — the failing test is the proof that you understood the problem correctly, and re-running after the fix is the proof that it is resolved.
 
