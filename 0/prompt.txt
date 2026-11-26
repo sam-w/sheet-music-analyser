@@ -1,0 +1,1 @@
+I've just added Claude guidelines, settings and hooks. These were edited after being copied from another project. Review for inconsistencies
